@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UrbanNest | Craft Comfort. Live Beautifully.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        
+:root {
+    --primary: #469B0A;
+    --primary-hover: #3E8C09;
+    --primary-pressed: #2F6D07;
+    
+    --neutral-900: #1A1A1A;
+    --neutral-700: #4A4A4A;
+    --neutral-500: #8A8A8A;
+    --neutral-200: #E5E5E5;
+    --neutral-100: #F5F5F5;
+    --white: #FFFFFF;
+    
+    --accent-discount: #E63946;
+    --accent-rating: #FFC107;
+    
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    
+    --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --shadow-modal: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: var(--neutral-700);
+    background-color: var(--white);
+    overflow-x: hidden;
+}
+
+
+.announcement-bar {
+    background-color: var(--neutral-900);
+    color: var(--white);
+    text-align: center;
+    padding: 8px;
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+}
+
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    border-bottom: 1px solid var(--neutral-200);
+    position: sticky;
+    top: 0;
+    background: var(--white);
+    z-index: 100;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--neutral-900);
+}
+
+.logo span {
+    color: var(--primary);
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--neutral-700);
+    margin: 0 15px;
+    font-weight: 500;
+    font-size: 15px;
+    transition: color 0.2s ease;
+}
+
+.nav-links a:hover, .nav-links a.active {
+    color: var(--primary);
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.icon-btn {
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    position: relative;
+}
+
+.cart-badge {
+    position: absolute;
+    top: -5px;
+    right: -8px;
+    background-color: var(--accent-discount);
+    color: var(--white);
+    font-size: 11px;
+    padding: 2px 6px;
+    border-radius: 50%;
+    font-weight: bold;
+}
+
+.login-btn {
+    background-color: var(--neutral-900);
+    color: var(--white);
+    border: none;
+    padding: 8px 20px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-weight: 500;
+}
+.login-btn :hover {
+     background-color: #FFC107;
+     text-decoration: none;
+    text-overflow: var(--accent-rating);
+}
+
+
+.hero-section {
+    background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), 
+                url('https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1600&q=80') no-repeat center center/cover;
+    height: 60vh;
+    display: flex;
+    align-items: center;
+    padding: 0 5%;
+    color: var(--white);
+}
+
+.hero-content h1 {
+    font-size: 48px;
+    line-height: 56px;
+    margin-bottom: 15px;
+}
+
+.hero-content p {
+    font-size: 16px;
+    max-width: 500px;
+    margin-bottom: 25px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+.btn {
+    padding: 12px 28px;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    color: var(--white);
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--white);
+    border: 2px solid var(--white);
+}
+
+.btn-secondary:hover {
+    background-color: var(--white);
+    color: var(--neutral-900);
+}
+
+.filter-section {
+    text-align: center;
+    padding: 40px 5% 20px;
+}
+
+.filter-section h2 {
+    font-size: 32px;
+    color: var(--neutral-900);
+}
+
+.subtitle {
+    color: var(--neutral-500);
+    margin-bottom: 25px;
+}
+
+.filter-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.tab-btn {
+    background: var(--neutral-100);
+    border: 1px solid var(--neutral-200);
+    padding: 10px 24px;
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.tab-btn.active, .tab-btn:hover {
+    background-color: var(--primary);
+    color: var(--white);
+    border-color: var(--primary);
+}
+
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    padding: 20px 5% 60px;
+}
+
+.product-card {
+    background-color: var(--white);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.card-img-container {
+    position: relative;
+    height: 240px;
+    background-color: var(--neutral-100);
+}
+
+.card-img-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.badge {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background-color: var(--accent-discount);
+    color: var(--white);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: var(--radius-sm);
+}
+
+.card-info {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.rating {
+    font-size: 14px;
+    color: var(--accent-rating);
+    margin-bottom: 8px;
+}
+
+.rating span {
+    color: var(--neutral-500);
+}
+
+.card-info h3 {
+    font-size: 18px;
+    color: var(--neutral-900);
+    margin-bottom: 10px;
+}
+
+.price-container {
+    margin-bottom: 15px;
+}
+
+.current-price {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--neutral-900);
+    margin-right: 10px;
+}
+
+.old-price {
+    font-size: 16px;
+    color: var(--neutral-500);
+    text-decoration: line-through;
+}
+
+.add-to-cart-btn {
+    background-color: var(--primary);
+    color: var(--white);
+    border: none;
+    width: 100%;
+    padding: 12px;
+    font-weight: 600;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    margin-top: auto;
+    transition: background-color 0.2s;
+}
+
+.add-to-cart-btn:hover {
+    background-color: var(--primary-hover);
+}
+
+
+.cart-drawer {
+    position: fixed;
+    top: 0;
+    right: -400px;
+    width: 400px;
+    height: 100%;
+    background-color: var(--white);
+    box-shadow: var(--shadow-modal);
+    z-index: 200;
+    transition: right 0.3s ease-in-out;
+    display: flex;
+    flex-direction: column;
+}
+
+.cart-drawer.open {
+    right: 0;
+}
+
+.cart-header {
+    padding: 20px;
+    border-bottom: 1px solid var(--neutral-200);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.cart-items {
+    padding: 20px;
+    flex-grow: 1;
+    overflow-y: auto;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--neutral-100);
+}
+
+.cart-footer {
+    padding: 20px;
+    border-top: 1px solid var(--neutral-200);
+    background-color: var(--neutral-100);
+}
+
+.total-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.checkout-btn {
+    width: 100%;
+    background-color: var(--neutral-900);
+    color: var(--white);
+    border: none;
+    padding: 14px;
+    font-weight: 600;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+}
+
+.cart-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 150;
+    display: none;
+}
+
+.cart-overlay.open {
+    display: block;
+}
+/* --- Login Page Layout Styles --- */
+.login-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 75vh;
+    background-color: var(--bg-light-100);
+    padding: 40px 20px;
+}
+
+.login-card {
+    background-color: var(--white);
+    width: 100%;
+    max-width: 450px;
+    padding: 40px;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
+}
+
+.login-card h2 {
+    font-size: 28px;
+    color: var(--neutral-dark-900);
+    margin-bottom: 5px;
+    text-align: center;
+}
+
+.login-subtitle {
+    color: var(--neutral-light-500);
+    font-size: 14px;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-control {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-control label {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--neutral-dark-900);
+}
+
+.form-control input {
+    padding: 12px 16px;
+    border: 1px solid var(--border-light-200);
+    border-radius: var(--radius-sm);
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.form-control input:focus {
+    border-color: var(--primary-green);
+}
+
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+}
+
+.remember-me {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+}
+
+.remember-me input {
+    accent-color: var(--primary-green);
+}
+
+.forgot-pass {
+    color: var(--primary-green);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.forgot-pass:hover {
+    text-decoration: underline;
+}
+
+.submit-login-btn {
+    width: 100%;
+    padding: 14px;
+    font-size: 15px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 5px;
+}
+
+.login-footer {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 14px;
+    color: var(--neutral-body-700);
+}
+
+.login-footer a {
+    color: var(--primary-green);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.login-footer a:hover {
+    text-decoration: underline;
+}
+    </style>
+</head>
+<body>
+
+    <div class="announcement-bar">
+        Free Shipping on Orders Over $500 | Winter Sale - Up to 40% Off
+    </div>
+
+    <header class="main-header">
+        <div class="logo">Urban<span>Nest</span></div>
+        <nav class="nav-links">
+            <a href="Home.html">Home</a>
+            <a href="Furniture.html">Furniture</a>
+            <a href="Homedecor.html">Home Decor</a>
+            <a href="Kitchendining.html">Kitchen Dining</a>
+            <a href="Lamp&Lighting.html">Lamps & Lighting</a>
+        </nav>
+        <div class="header-actions">
+            <button class="icon-btn" aria-label="Search">🔍</button>
+            <button class="icon-btn" id="cart-toggle" aria-label="Shopping Cart">
+                🛒 <span class="cart-badge" id="cart-count">0</span>
+            </button>
+            <button class="login-btn">Login</button>
+            
+        </div>
+    </header>
+
+    <section class="hero-section">
+        <div class="hero-content">
+            <h1>Craft Comfort.<br>Live Beautifully.</h1>
+            <p>Discover our curated collections designed to elevate every single room in your home.</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary">SHOP NOW</button>
+                <button class="btn btn-secondary">EXPLORE COLLECTION</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="filter-section">
+        <h2>Featured Products</h2>
+        <p class="subtitle">Handpicked items from our latest collection</p>
+        <div class="filter-tabs">
+            <button class="tab-btn active" data-category="all">All Furniture</button>
+            <button class="tab-btn" data-category="sofa">Sofa Seating</button>
+            <button class="tab-btn" data-category="dining">Kitchen Dining</button>
+            <button class="tab-btn" data-category="lighting">Lamps & Lighting</button>
+        </div>
+    </section>
+
+    <main class="products-grid">
+        <div class="product-card" data-category="sofa">
+            <div class="card-img-container">
+                <span class="badge discount">24% OFF</span>
+                <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=500&q=80" alt="Milano Luxury Sofa">
+            </div>
+            <div class="card-info">
+                <div class="rating">⭐⭐⭐⭐⭐ <span>(5.0)</span></div>
+                <h3>Milano Luxury Sofa</h3>
+                <div class="price-container">
+                    <span class="current-price">$2499</span>
+                    <span class="old-price">$3299</span>
+                </div>
+                <button class="add-to-cart-btn" data-id="1" data-name="Milano Luxury Sofa" data-price="2499">Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="product-card" data-category="dining">
+            <div class="card-img-container">
+                <span class="badge discount">15% OFF</span>
+                <img src="https://images.unsplash.com/photo-1615066390971-03e4e1c36ddf?auto=format&fit=crop&w=500&q=80" alt="Elegance Dining Set">
+            </div>
+            <div class="card-info">
+                <div class="rating">⭐⭐⭐⭐⭐ <span>(5.0)</span></div>
+                <h3>Elegance Dining Set</h3>
+                <div class="price-container">
+                    <span class="current-price">$3499</span>
+                    <span class="old-price">$3999</span>
+                </div>
+                <button class="add-to-cart-btn" data-id="2" data-name="Elegance Dining Set" data-price="3499">Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="product-card" data-category="lighting">
+            <div class="card-img-container">
+                <span class="badge discount">20% OFF</span>
+                <img src="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=500&q=80" alt="Modern Arc Floor Lamp">
+            </div>
+            <div class="card-info">
+                <div class="rating">⭐⭐⭐⭐⭐ <span>(5.0)</span></div>
+                <h3>Modern Arc Floor Lamp</h3>
+                <div class="price-container">
+                    <span class="current-price">$599</span>
+                    <span class="old-price">$749</span>
+                </div>
+                <button class="add-to-cart-btn" data-id="3" data-name="Modern Arc Floor Lamp" data-price="599">Add to Cart</button>
+            </div>
+        </div>
+    </main>
+
+    <div class="cart-drawer" id="cart-drawer">
+        <div class="cart-header">
+            <h3>Your Shopping Cart</h3>
+            <button id="cart-close" class="close-btn">&times;</button>
+        </div>
+        <div class="cart-items" id="cart-items-container">
+            <p class="empty-msg">Your cart is currently empty.</p>
+        </div>
+        <div class="cart-footer">
+            <div class="total-row">
+                <span>Total Amount:</span>
+                <span id="cart-total-price">$0</span>
+            </div>
+            <button class="checkout-btn">Proceed to Checkout</button>
+        </div>
+    </div>
+    <div class="cart-overlay" id="cart-overlay"></div>
+
+   <main class="login-wrapper">
+        <div class="login-card">
+            <h2>Welcome Back</h2>
+            <p class="login-subtitle">Sign in to your UrbanNest premium account</p>
+            
+            <form class="login-form" onsubmit="event.preventDefault(); alert('Login submitted successfully!');">
+                <div class="form-control">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" placeholder="name@example.com" required>
+                </div>
+                
+                <div class="form-control">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="••••••••" required>
+                </div>
+
+                <div class="form-options">
+                    <label class="remember-me">
+                        <input type="checkbox"> Remember me
+                    </label>
+                    <a href="#" class="forgot-pass">Forgot Password?</a>
+                </div>
+
+                <button type="submit" class="primary-btn submit-login-btn">Sign In</button>
+            </form>
+
+            <div class="login-footer">
+                Don't have an account? <a href="#">Create one now</a>
+            </div>
+        </div>
+    </main>
+    <script>
+       
+let shoppingCart = [];
+
+const cartSidebar = document.getElementById('cart-sidebar');
+const uiOverlay = document.getElementById('ui-overlay');
+const cartOpenTrigger = document.getElementById('cart-btn');
+const cartCloseTrigger = document.getElementById('close-cart-btn');
+const totalCounterLabels = document.querySelectorAll('.cart-count');
+const cartItemsPanel = document.getElementById('cart-items-panel');
+const cartTotalValue = document.getElementById('cart-total-value');
+
+
+function openCartDrawer() {
+    if (cartSidebar && uiOverlay) {
+        cartSidebar.classList.add('visible');
+        uiOverlay.classList.add('visible');
+    }
+}
+
+function closeCartDrawer() {
+    if (cartSidebar && uiOverlay) {
+        cartSidebar.classList.remove('visible');
+        uiOverlay.classList.remove('visible');
+    }
+}
+
+// Assign Event Listeners safely
+if (cartOpenTrigger) cartOpenTrigger.addEventListener('click', openCartDrawer);
+if (cartCloseTrigger) cartCloseTrigger.addEventListener('click', closeCartDrawer);
+if (uiOverlay) uiOverlay.addEventListener('click', closeCartDrawer);
+
+function renderCartUpdates() {
+    const totalQuantity = shoppingCart.reduce((acc, item) => acc + item.qty, 0);
+    totalCounterLabels.forEach(lbl => lbl.innerText = totalQuantity);
+
+    
+    if (!cartItemsPanel) return;
+
+    cartItemsPanel.innerHTML = '';
+
+
+    if (shoppingCart.length === 0) {
+        cartItemsPanel.innerHTML = '<p class="empty-status-text">Your cart is currently empty.</p>';
+        if (cartTotalValue) cartTotalValue.innerText = "$0";
+        return;
+    }
+
+    let runningSum = 0;
+    shoppingCart.forEach(item => {
+        runningSum += (item.cost * item.qty);
+        
+        const rowNode = document.createElement('div');
+        rowNode.classList.add('cart-item-row');
+        rowNode.innerHTML = `
+            <div>
+                <h4>${item.title}</h4>
+                <small>$${item.cost} x ${item.qty}</small>
+            </div>
+            <button class="delete-node-btn" onclick="dropCartItem(${item.id})">❌</button>
+        `;
+        cartItemsPanel.appendChild(rowNode);
+    });
+
+    if (cartTotalValue) cartTotalValue.innerText = `$${runningSum}`;
+}
+
+window.pushCartElement = function(id, title, cost) {
+    const matchedItem = shoppingCart.find(item => item.id === id);
+    if (matchedItem) {
+        matchedItem.qty += 1;
+    } else {
+        shoppingCart.push({ id, title, cost, qty: 1 });
+    }
+    renderCartUpdates();
+    openCartDrawer();
+}
+
+
+window.dropCartItem = function(id) {
+    shoppingCart = shoppingCart.filter(item => item.id !== id);
+    renderCartUpdates();
+}
+
+document.querySelectorAll('.buy-now-action-btn').forEach(button => {
+    button.addEventListener('click', () => {
+        const id = parseInt(button.getAttribute('data-id'));
+        const title = button.getAttribute('data-title');
+        const cost = parseInt(button.getAttribute('data-cost'));
+        window.pushCartElement(id, title, cost);
+    });
+});
+const categoryButtons = document.querySelectorAll('.category-pill-btn');
+const priceSlider = document.getElementById('price-slider');
+const priceLimitLabel = document.getElementById('price-limit-label');
+const storeCards = document.querySelectorAll('.store-card');
+const itemsCounterString = document.getElementById('items-counter-string');
+
+function evaluateCatalogFilters() {
+    let activeFilter = 'all';
+    categoryButtons.forEach(btn => { 
+        if (btn.classList.contains('active')) activeFilter = btn.getAttribute('data-filter'); 
+    });
+    
+    const maxPriceLimit = priceSlider ? parseInt(priceSlider.value) : 5000;
+    if (priceLimitLabel) priceLimitLabel.innerText = `$${maxPriceLimit}`;
+
+    let matchCount = 0;
+
+    storeCards.forEach(card => {
+        const cardCategory = card.getAttribute('data-category');
+        const cardPrice = parseInt(card.getAttribute('data-price'));
+
+        const categoryMatches = (activeFilter === 'all' || cardCategory === activeFilter);
+        const priceMatches = (cardPrice <= maxPriceLimit);
+
+        if (categoryMatches && priceMatches) {
+            card.style.display = 'flex';
+            matchCount++;
+        } else {
+            card.style.display = 'none';
+        }
+    });
+
+    if (itemsCounterString) itemsCounterString.innerText = `Showing ${matchCount} Premium Items`;
+}
+
+if (categoryButtons.length > 0) {
+    categoryButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            categoryButtons.forEach(b => b.classList.remove('active'));
+            button.add('active');
+            evaluateCatalogFilters();
+        });
+    });
+}
+
+if (priceSlider) {
+    priceSlider.addEventListener('input', evaluateCatalogFilters);
+}
+const loginForm = document.querySelector('.login-form');
+
+if (loginForm) {
+    loginForm.addEventListener('submit', (event) => {
+        event.preventDefault(); 
+        
+        const emailInput = document.getElementById('email').value;
+        const passwordInput = document.getElementById('password').value;
+        
+        
+        console.log("Authenticating User Core:", emailInput);
+        alert(`Welcome back to UrbanNest!\nSuccessfully logged in as: ${emailInput}`);
+        window.location.href = "index.html"; 
+    });
+}
+    </script>
+</body>
+</html>
